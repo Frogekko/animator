@@ -201,6 +201,62 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   gap: 6px;
 }
 .control-buttons .icon-btn { flex: 1; }
+.icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Line Dodger (game mode) ─────────────────────────────────────────────── */
+
+.game-btn {
+  width: 100%;
+  background: #1f3a2e;
+  border-color: #3f7a5e;
+}
+.game-btn:hover:not(:disabled) { background: #2a4d3d; }
+.game-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.game-hint {
+  color: #8a8aca;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* How a run ended, over the middle of the canvas. */
+.game-result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 11;
+  min-width: 240px;
+  padding: 18px 24px;
+  border: 1px solid #3a3a5e;
+  border-radius: 8px;
+  background: rgba(15, 15, 30, 0.94);
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.game-result.won { border-color: #c3e88d; }
+.game-result.lost { border-color: #ff5370; }
+.game-result-title {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.game-result.won .game-result-title { color: #c3e88d; }
+.game-result.lost .game-result-title { color: #ff5370; }
+.game-result-stats {
+  color: #e8d8b0;
+  font-family: monospace;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.game-result-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
 
 /* The current code's parse or evaluation error, overlaid along the bottom of
    the animation pane so the (empty) canvas doesn't move. */
